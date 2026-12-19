@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: white;
+  color: black;
+}
+
+
+@keyframes splitLeft {
+  0%, 15% {
+    transform: translateX(0);
+  }
+
+  40%, 65% {
+    transform: translateX(-20px);
+  }
+
+  90%, 100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes splitRight {
+  0%, 15% {
+    transform: translateX(0);
+  }
+
+  40%, 65% {
+    transform: translateX(20px);
+  }
+
+  90%, 100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes cuttingLine {
+  0%, 15% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+
+  25% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  45%, 100% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes brandReveal {
+  0%, 55% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  80%, 100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.v-left {
+  transform-origin: center;
+  animation: splitLeft 2.6s ease-in-out forwards;
+}
+
+.v-right {
+  transform-origin: center;
+  animation: splitRight 2.6s ease-in-out forwards;
+}
+
+.cut-line {
+  transform-origin: center;
+  animation: cuttingLine 2.6s ease-in-out forwards;
+}
+
+.animate-brand {
+  animation: brandReveal 2.6s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-left,
+  .v-right,
+  .cut-line,
+  .animate-brand {
+    animation: none;
+  }
+
+  .cut-line {
+    display: none;
+  }
+}
+
+
+/* ===================================
+   CTRL X — SCROLL REVEAL ANIMATIONS
+=================================== */
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  filter: blur(5px);
+
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+/* Product and content card interactions */
+
+.scroll-card {
+  transition:
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.scroll-card.is-visible:hover {
+  transform: translateY(-7px);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Interactive buttons and links */
+
+a,
+button {
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+a:active,
+button:active {
+  transform: scale(0.97);
+}
+
+/* Accessibility: respect reduced motion settings */
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal.is-visible,
+  .scroll-card,
+  a,
+  button {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+    animation: none;
+  }
+}
+
+.scroll-card {
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.scroll-card.is-visible:hover {
+  transform: translateY(-7px);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
