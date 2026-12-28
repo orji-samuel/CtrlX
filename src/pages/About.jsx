@@ -1,5 +1,9 @@
 
 import { Link } from "react-router-dom";
+import aboutHero from "../assets/about-hero.png"
+import aboutTwo from "../assets/about-two.png"
+import aboutThree from "../assets/about-three.png"
+import aboutfour from "../assets/about-four.png"
 
 const principles = [
   {
@@ -31,10 +35,10 @@ const principles = [
 function About() {
   return (
     <main className="overflow-hidden bg-black px-6 pb-20 pt-40 text-white">
-
       <div className="mx-auto max-w-7xl">
 
-        <section className="pb-32">
+        {/* INTRODUCTION */}
+        <section className="pb-20">
           <p className="mb-8 text-xs uppercase tracking-[0.3em] text-neutral-500">
             / About Ctrl X
           </p>
@@ -55,59 +59,102 @@ function About() {
           </p>
         </section>
 
-        <section className="grid gap-12 border-t border-white/10 py-24 md:grid-cols-2">
+        {/* ABOUT HERO IMAGE */}
+        <section className="mb-28">
+          <div
+            role="img"
+            aria-label="About Ctrl X hero image placeholder"
+            className="relative aspect-[16/7] overflow-hidden rounded-2xl bg-[#191919] md:aspect-[21/8]"
+            style={{ backgroundImage: `url(${aboutHero})`, backgroundSize: "cover", backgroundPosition: "center" }}
+          >
+            <span className="absolute bottom-6 left-6 text-xs uppercase tracking-[0.25em] text-white/30 md:bottom-10 md:left-10">
+              About Ctrl X / Our Identity
+            </span>
+          </div>
+        </section>
+
+        {/* OUR STORY */}
+        <section className="grid items-center gap-12 border-t border-white/10 py-24 md:grid-cols-2">
           <div>
             <p className="mb-6 text-xs uppercase tracking-[0.3em] text-neutral-500">
               / Our Story
             </p>
+
             <h2 className="text-4xl font-semibold md:text-6xl">
               Built around a simple belief.
             </h2>
-          </div>
 
-          <div className="space-y-6 text-base leading-8 text-neutral-400">
-            <p>
-              The world is full of problems waiting for better
-              solutions. Many of these challenges can be addressed
-              through thoughtful innovation and the effective use
-              of technology.
-            </p>
-            <p>
-              Ctrl X was established around this belief: that ideas
-              should not remain ideas. They should be explored,
-              developed and transformed into products that people
-              can actually use.
-            </p>
-            <p>
-              Our focus is on building products of our own,
-              understanding the people who use them and continuously
-              improving the solutions we create.
-            </p>
-          </div>
-        </section>
-
-        <section className="border-y border-white/10 py-24">
-          <p className="mb-8 text-xs uppercase tracking-[0.3em] text-neutral-500">
-            / Our Mission
-          </p>
-          <h2 className="max-w-5xl text-4xl font-semibold leading-tight md:text-6xl">
-            To build meaningful digital products that solve
-            problems, simplify experiences and create value.
-          </h2>
-        </section>
-
-        <section className="py-24">
-          <div className="grid gap-12 md:grid-cols-2">
-            <div>
-              <p className="mb-6 text-xs uppercase tracking-[0.3em] text-neutral-500">
-                / Our Vision
+            <div className="mt-8 space-y-6 text-base leading-8 text-neutral-400">
+              <p>
+                The world is full of problems waiting for better
+                solutions. Many of these challenges can be addressed
+                through thoughtful innovation and the effective use
+                of technology.
               </p>
-              <h2 className="text-4xl font-semibold md:text-6xl">
-                A future shaped by useful technology.
-              </h2>
-            </div>
 
-            <p className="text-lg leading-9 text-neutral-400">
+              <p>
+                Ctrl X was established around this belief: that ideas
+                should not remain ideas. They should be explored,
+                developed and transformed into products that people
+                can actually use.
+              </p>
+
+              <p>
+                Our focus is on building products of our own,
+                understanding the people who use them and continuously
+                improving the solutions we create.
+              </p>
+            </div>
+          </div>
+
+          <div
+            role="img"
+            aria-label="Ctrl X company story image placeholder"
+            className="aspect-[4/5] rounded-2xl bg-[#191919]"
+            style={{ backgroundImage: `url(${aboutTwo})`, backgroundSize: "cover", backgroundPosition: "center" }}
+          />
+        </section>
+
+        {/* MISSION */}
+        <section className="grid items-center gap-10 border-y border-white/10 py-24 md:grid-cols-[1.2fr_0.8fr]">
+          <div>
+            <p className="mb-8 text-xs uppercase tracking-[0.3em] text-neutral-500">
+              / Our Mission
+            </p>
+
+            <h2 className="max-w-5xl text-4xl font-semibold leading-tight md:text-6xl">
+              To build meaningful digital products that solve
+              problems, simplify experiences and create value.
+            </h2>
+          </div>
+
+          <div
+            role="img"
+            aria-label="Ctrl X mission image placeholder"
+            className="aspect-[5/4] rounded-2xl bg-[#191919]"
+            style={{ backgroundImage: `url(${aboutThree})`, backgroundSize: "cover", backgroundPosition: "center" }}
+          />
+        </section>
+
+        {/* VISION */}
+        <section className="grid items-center gap-12 py-24 md:grid-cols-2">
+          <div
+            role="img"
+            aria-label="Ctrl X vision image placeholder"
+            className="aspect-[5/4] rounded-2xl bg-[#191919]"
+            style={{ backgroundImage: `url(${aboutfour})`, backgroundSize: "cover", backgroundPosition: "center" }}
+          />
+
+          <div>
+            <p className="mb-6 text-xs uppercase tracking-[0.3em] text-neutral-500">
+              / Our Vision
+            </p>
+
+            <h2 className="text-4xl font-semibold md:text-6xl">
+              A future shaped by useful technology.
+            </h2>
+
+            <p className="mt-8 text-lg leading-9 text-neutral-400">
               We envision Ctrl X growing into a technology company
               known for building useful, reliable and impactful
               products. Our ambition is to develop solutions that
@@ -117,10 +164,12 @@ function About() {
           </div>
         </section>
 
+        {/* PRINCIPLES */}
         <section className="border-t border-white/10 py-24">
           <p className="mb-5 text-xs uppercase tracking-[0.3em] text-neutral-500">
             / What Guides Us
           </p>
+
           <h2 className="mb-16 text-4xl font-semibold md:text-6xl">
             Our principles.
           </h2>
@@ -147,6 +196,7 @@ function About() {
           </div>
         </section>
 
+        {/* FINAL CTA */}
         <section className="bg-white px-8 py-16 text-black md:px-16 md:py-24">
           <h2 className="max-w-4xl text-4xl font-semibold md:text-6xl">
             We believe the next great solution could start with one idea.
@@ -154,7 +204,7 @@ function About() {
 
           <Link
             to="/products"
-            className="mt-10 inline-flex rounded-full bg-black px-8 py-4 text-sm font-medium text-white hover:bg-neutral-800"
+            className="mt-10 inline-flex rounded-full bg-black px-8 py-4 text-sm font-medium text-white transition hover:bg-neutral-800"
           >
             Explore our products ↗
           </Link>

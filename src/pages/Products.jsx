@@ -1,9 +1,14 @@
 
 import { Link } from "react-router-dom";
+import prodA from "../assets/prod-a.png"
+import busX from "../assets/bus-x.png"
+import edum from "../assets/edum.png"
+import xch from "../assets/xch-h.png"
 
 const products = [
   {
     number: "01",
+    img : edum,
     name: "EduManage",
     category: "Education Technology",
     description:
@@ -16,9 +21,11 @@ const products = [
       "Parent and teacher access",
     ],
     status: "Education",
+    link: 'www.edumanage.online',
   },
   {
     number: "02",
+    img: busX,
     name: "Business X",
     category: "Business Technology",
     description:
@@ -29,9 +36,11 @@ const products = [
       "Simplified business experiences",
     ],
     status: "Business",
+    link: "",
   },
   {
     number: "03",
+    img: xch,
     name: "X Chat",
     category: "Communication Technology",
     description:
@@ -42,16 +51,17 @@ const products = [
       "Communication-focused technology",
     ],
     status: "Communication",
+    link: "",
   },
 ];
 
 function Products() {
   return (
     <main className="overflow-hidden bg-black px-6 pb-24 pt-40 text-white">
-
       <div className="mx-auto max-w-7xl">
 
-        <section className="pb-28">
+        {/* HERO */}
+        <section className="pb-20">
           <p className="mb-8 text-xs uppercase tracking-[0.3em] text-neutral-500">
             / The Ctrl X Ecosystem
           </p>
@@ -71,51 +81,90 @@ function Products() {
           </p>
         </section>
 
+        {/* PRODUCTS HERO IMAGE */}
+        <section className="mb-28">
+          <div
+            role="img"
+            aria-label="Ctrl X products hero image placeholder"
+            className="relative aspect-[16/7] overflow-hidden rounded-2xl bg-[#191919] md:aspect-[21/8]"
+            style={{ backgroundImage: `url(${prodA})`, backgroundSize: "cover", backgroundPosition: "center" }}
+          >
+
+            <span className="absolute bottom-6 left-6 text-xs uppercase tracking-[0.25em] text-white/30 md:bottom-10 md:left-10">
+              Ctrl X / Our Products
+            </span>
+          </div>
+        </section>
+
+        {/* INDIVIDUAL PRODUCTS */}
         <section className="border-t border-white/10">
           {products.map((product) => (
             <article
               key={product.number}
-              className="grid gap-10 border-b border-white/10 py-16 md:grid-cols-2 md:py-24"
+              className="border-b border-white/10 py-16 md:py-24"
             >
-              <div>
+              <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-xs uppercase tracking-[0.25em] text-neutral-600">
                   {product.number} / {product.category}
                 </p>
 
-                <h2 className="mt-8 text-5xl font-semibold tracking-tight md:text-7xl">
-                  {product.name}
-                </h2>
-
-                <p className="mt-8 max-w-xl text-base leading-8 text-neutral-400">
-                  {product.description}
-                </p>
-              </div>
-
-              <div className="flex flex-col justify-center">
-                <p className="mb-8 text-xs uppercase tracking-[0.25em] text-neutral-500">
-                  Product Focus
-                </p>
-
-                <ul className="border-t border-white/10">
-                  {product.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-center gap-4 border-b border-white/10 py-5 text-sm text-neutral-300"
-                    >
-                      <span className="text-neutral-600">↗</span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-
-                <span className="mt-8 text-xs uppercase tracking-[0.2em] text-neutral-600">
+                <span className="text-xs uppercase tracking-[0.2em] text-neutral-600">
                   {product.status}
                 </span>
+              </div>
+
+              <div className="grid items-center gap-12 md:grid-cols-2 md:gap-16">
+
+                {/* UNIQUE PRODUCT IMAGE SPACE */}
+                <div
+                  role="img"
+                  aria-label={`${product.name} product image placeholder`}
+                  className="relative aspect-[5/4] overflow-hidden rounded-2xl bg-[#191919]"
+                  style={{ backgroundImage: `url(${product.img})`, backgroundSize: "cover", backgroundPosition: "center" }}
+                >
+                  <span className="absolute bottom-6 left-6 text-xs uppercase tracking-[0.2em] text-white/30">
+                    {product.name} / Product Visual
+                  </span>
+                </div>
+
+                {/* PRODUCT INFORMATION */}
+                <div>
+                  <h2 className="text-5xl font-semibold tracking-tight md:text-7xl">
+                    {product.name}
+                  </h2>
+
+                  <p className="mt-8 max-w-xl text-base leading-8 text-neutral-400">
+                    {product.description}
+                  </p>
+
+                  <div className="mt-10">
+                    <p className="mb-6 text-xs uppercase tracking-[0.25em] text-neutral-500">
+                      Product Focus
+                    </p>
+
+                    <ul className="border-t border-white/10">
+                      {product.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-center gap-4 border-b border-white/10 py-5 text-sm text-neutral-300"
+                        >
+                          <span className="text-neutral-600">↗</span>
+                          {feature}
+                        </li>
+                      ))}
+                      <li>
+                        <a href='www.edumanage.online'>Visit Edumanage</a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
               </div>
             </article>
           ))}
         </section>
 
+        {/* CTA */}
         <section className="mt-28 bg-white px-8 py-16 text-black md:px-16 md:py-24">
           <p className="text-xs uppercase tracking-[0.3em] text-neutral-500">
             / Have a Problem?
@@ -132,7 +181,7 @@ function Products() {
 
           <Link
             to="/contact"
-            className="mt-9 inline-flex rounded-full bg-black px-8 py-4 text-sm font-medium text-white hover:bg-neutral-800"
+            className="mt-9 inline-flex rounded-full bg-black px-8 py-4 text-sm font-medium text-white transition hover:bg-neutral-800"
           >
             Contact Ctrl X ↗
           </Link>

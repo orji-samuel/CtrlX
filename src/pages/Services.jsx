@@ -1,5 +1,7 @@
 
 import { Link } from "react-router-dom";
+import servHero from "../assets/serv-hero.png"
+import servtwo from "../assets/serv-two.png"
 
 const services = [
   {
@@ -51,10 +53,10 @@ const services = [
 function Services() {
   return (
     <main className="overflow-hidden bg-black px-6 pb-24 pt-40 text-white">
-
       <div className="mx-auto max-w-7xl">
 
-        <section className="pb-28">
+        {/* HERO */}
+        <section className="pb-20">
           <p className="mb-8 text-xs uppercase tracking-[0.3em] text-neutral-500">
             / What We Do
           </p>
@@ -67,20 +69,39 @@ function Services() {
             <span className="text-neutral-500">We create.</span>
           </h1>
 
-          <p className="mt-10 max-w-2xl text-lg leading-9 text-neutral-400">
-            Ctrl X focuses on the research, development and
-            continuous improvement of digital products.
-            Our work is driven by problems worth solving and
-            opportunities worth exploring.
-          </p>
+          <div className="mt-10 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <p className="max-w-2xl text-lg leading-9 text-neutral-400">
+              Ctrl X focuses on the research, development and
+              continuous improvement of digital products.
+              Our work is driven by problems worth solving and
+              opportunities worth exploring.
+            </p>
+            <span className="text-xs uppercase tracking-widest text-neutral-600">
+              Our process / 01—04
+            </span>
+          </div>
         </section>
 
+        {/* MAIN HERO IMAGE PLACEHOLDER */}
+        <section className="mb-28">
+          <div
+            role="img"
+            aria-label="Services hero image placeholder"
+            className="relative aspect-[16/7] overflow-hidden rounded-2xl bg-[#191919] md:aspect-[21/8]"
+            style={{ backgroundImage: `url(${servHero})`, backgroundSize: "cover", backgroundPosition: "center" }}
+          >
+            <div className="absolute bottom-6 left-6 text-xs uppercase tracking-[0.25em] text-white/30 md:bottom-10 md:left-10">
+              Ctrl X / Our Approach
+            </div>
+          </div>
+        </section>
+
+        {/* PROCESS */}
         <section className="border-t border-white/10 py-20">
           <div className="mb-16 max-w-3xl">
             <h2 className="text-4xl font-semibold md:text-6xl">
               How we approach our work.
             </h2>
-
             <p className="mt-6 leading-8 text-neutral-400">
               Building useful products requires more than writing
               code. It requires understanding, planning, creativity,
@@ -92,7 +113,7 @@ function Services() {
             {services.map((service) => (
               <article
                 key={service.number}
-                className="grid gap-8 border-b border-white/10 py-12 md:grid-cols-[100px_1.2fr_1fr]"
+                className="grid gap-8 border-b border-white/10 py-12 md:grid-cols-[70px_1.2fr_0.8fr]"
               >
                 <span className="text-sm text-neutral-600">
                   {service.number}
@@ -115,10 +136,7 @@ function Services() {
 
                   <ul className="space-y-4">
                     {service.details.map((detail) => (
-                      <li
-                        key={detail}
-                        className="text-sm text-neutral-400"
-                      >
+                      <li key={detail} className="text-sm text-neutral-400">
                         <span className="mr-3 text-neutral-600">↗</span>
                         {detail}
                       </li>
@@ -130,23 +148,34 @@ function Services() {
           </div>
         </section>
 
-        <section className="border-y border-white/10 py-24">
-          <p className="mb-6 text-xs uppercase tracking-[0.3em] text-neutral-500">
-            / Our Approach
-          </p>
+        {/* OUR APPROACH */}
+        <section className="grid items-center gap-12 border-y border-white/10 py-24 md:grid-cols-2">
+          <div>
+            <p className="mb-6 text-xs uppercase tracking-[0.3em] text-neutral-500">
+              / Our Approach
+            </p>
 
-          <h2 className="max-w-5xl text-4xl font-semibold leading-tight md:text-7xl">
-            We build products, not just projects.
-          </h2>
+            <h2 className="max-w-2xl text-4xl font-semibold leading-tight md:text-6xl">
+              We build products, not just projects.
+            </h2>
 
-          <p className="mt-8 max-w-2xl text-lg leading-9 text-neutral-400">
-            Ctrl X is focused on developing and growing its own
-            technology products. We want to build solutions that
-            continue to create value, evolve with their users and
-            address meaningful challenges.
-          </p>
+            <p className="mt-8 max-w-xl text-lg leading-9 text-neutral-400">
+              Ctrl X is focused on developing and growing its own
+              technology products. We want to build solutions that
+              continue to create value, evolve with their users and
+              address meaningful challenges.
+            </p>
+          </div>
+
+          <div
+            role="img"
+            aria-label="Technology approach image placeholder"
+            className="aspect-[5/4] rounded-2xl bg-[#191919]"
+            style={{ backgroundImage: `url(${servtwo})`, backgroundSize: "cover", backgroundPosition: "center" }}
+          />
         </section>
 
+        {/* CTA */}
         <section className="py-24">
           <h2 className="max-w-4xl text-4xl font-semibold md:text-6xl">
             Have a problem you think technology could solve?
@@ -159,7 +188,7 @@ function Services() {
 
           <Link
             to="/contact"
-            className="mt-9 inline-flex rounded-full bg-white px-8 py-4 text-sm font-semibold text-black hover:bg-neutral-300"
+            className="mt-9 inline-flex rounded-full bg-white px-8 py-4 text-sm font-semibold text-black transition hover:bg-neutral-300"
           >
             Tell us about it ↗
           </Link>
